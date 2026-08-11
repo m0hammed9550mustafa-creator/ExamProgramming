@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان تكنولوجيا المعلومات - أكاديمية البروف</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0f6e6e;
+  --teal-dark:#0a5252;
+  --coral:#e8654f;
+  --gold:#c9a227;
+  --bg:#f4f7f7;
+  --ink:#1a2b2b;
+  --line:#dbe4e4;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+body{background:var(--bg);color:var(--ink);line-height:1.7;padding:20px}
+.wrap{max-width:820px;margin:0 auto}
+
+/* Header */
+.head{background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:#fff;border-radius:20px;padding:32px 28px;text-align:center;box-shadow:0 10px 30px rgba(15,110,110,.25);position:relative;overflow:hidden}
+.head::after{content:"";position:absolute;top:-40px;left:-40px;width:160px;height:160px;background:rgba(255,255,255,.06);border-radius:50%}
+.head::before{content:"";position:absolute;bottom:-50px;right:-30px;width:180px;height:180px;background:rgba(201,162,39,.12);border-radius:50%}
+.head h1{font-size:26px;font-weight:900;margin-bottom:6px;position:relative}
+.head .sub{font-size:15px;opacity:.9;position:relative}
+.head .badge{display:inline-block;margin-top:14px;background:var(--gold);color:#3a2e00;font-weight:700;font-size:13px;padding:6px 16px;border-radius:30px;position:relative}
+
+/* Name gate */
+.gate{background:#fff;border-radius:18px;padding:30px;margin-top:20px;box-shadow:0 6px 20px rgba(0,0,0,.06);text-align:center}
+.gate h2{color:var(--teal);font-size:20px;margin-bottom:8px}
+.gate p{color:#5a6a6a;font-size:14px;margin-bottom:18px}
+.gate input{width:100%;max-width:380px;padding:14px 18px;border:2px solid var(--line);border-radius:12px;font-size:16px;text-align:center;font-family:'Cairo';outline:none;transition:.2s}
+.gate input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,110,110,.12)}
+.btn{display:inline-block;background:var(--coral);color:#fff;border:none;padding:14px 40px;border-radius:12px;font-size:16px;font-weight:700;font-family:'Cairo';cursor:pointer;margin-top:18px;transition:.2s;box-shadow:0 6px 16px rgba(232,101,79,.3)}
+.btn:hover{background:#d5573f;transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{background:#b8c4c4;box-shadow:none;cursor:not-allowed;transform:none}
+
+/* Progress bar */
+.progress-wrap{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0 8px}
+.progress{height:10px;background:#e3ebeb;border-radius:20px;overflow:hidden}
+.progress .fill{height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+.progress-txt{text-align:center;font-size:13px;color:var(--teal);font-weight:600;margin-top:6px}
+
+/* Section title */
+.section{background:var(--teal);color:#fff;font-weight:700;font-size:16px;padding:12px 20px;border-radius:12px;margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+.section .dot{width:10px;height:10px;background:var(--gold);border-radius:50%;flex-shrink:0}
+
+/* Question card */
+.q{background:#fff;border-radius:16px;padding:22px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.05);border:1px solid var(--line);transition:.2s}
+.q.answered{border-color:var(--teal)}
+.q .qtxt{font-size:16px;font-weight:600;margin-bottom:16px;display:flex;gap:10px}
+.q .qnum{background:var(--teal);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;font-size:14px}
+
+/* Bubbles */
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 16px;border:2px solid var(--line);border-radius:12px;cursor:pointer;transition:.15s;background:#fafcfc}
+.opt:hover{border-color:var(--teal);background:#f0f7f7}
+.opt.sel{border-color:var(--coral);background:#fff5f2}
+.bubble{width:26px;height:26px;border:2px solid #b9c6c6;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#8a9a9a;transition:.15s}
+.opt.sel .bubble{background:var(--coral);border-color:var(--coral);color:#fff}
+.opt .label{font-size:15px}
+
+/* Submit */
+.submit-area{text-align:center;margin:24px 0 40px}
+.warn{background:#fff8e6;border:1px solid var(--gold);color:#8a6d00;padding:12px;border-radius:12px;font-size:14px;margin-bottom:16px;display:none}
+
+/* Done screen */
+.done{background:#fff;border-radius:20px;padding:50px 30px;text-align:center;box-shadow:0 8px 26px rgba(0,0,0,.08);margin-top:20px;display:none}
+.done .check{width:90px;height:90px;background:linear-gradient(135deg,var(--teal),var(--teal-dark));border-radius:50%;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:46px;color:#fff}
+.done h2{color:var(--teal);font-size:24px;margin-bottom:10px}
+.done p{color:#5a6a6a;font-size:16px}
+.done .name-out{color:var(--coral);font-weight:700}
+
+.footer{text-align:center;color:#8a9a9a;font-size:13px;margin:24px 0 10px;font-weight:600}
+
+.hidden{display:none!important}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;vertical-align:middle;margin-left:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <h1>امتحان تكنولوجيا المعلومات الشامل</h1>
+    <div class="sub">أكاديمية البروف — م. محمد مصطفى</div>
+    <div class="badge">٣٠ سؤال · بابل شيت إلكتروني</div>
+  </div>
+
+  <!-- Not open yet -->
+  <div class="gate" id="notOpen" style="display:none">
+    <div style="font-size:52px;margin-bottom:6px">⏳</div>
+    <h2>الامتحان لسه مفتحش</h2>
+    <p>هيفتح خلال:</p>
+    <div id="countdown" style="font-size:34px;font-weight:900;color:var(--coral);letter-spacing:2px;margin:10px 0">--:--:--</div>
+    <p style="font-size:13px;color:#8a9a9a">الصفحة هتفتح تلقائياً في الميعاد — سيبها مفتوحة</p>
+  </div>
+
+  <!-- Closed -->
+  <div class="gate" id="closed" style="display:none">
+    <div style="font-size:52px;margin-bottom:6px">🔒</div>
+    <h2>انتهى وقت الامتحان</h2>
+    <p>معلش، ميعاد الامتحان خلص. لو عندك استفسار كلّم مدرسك.</p>
+  </div>
+
+  <!-- Name gate -->
+  <div class="gate hidden" id="gate">
+    <h2>أهلاً بيك 👋</h2>
+    <p>اكتب اسمك بالكامل عشان تبدأ الامتحان</p>
+    <input type="text" id="studentName" placeholder="الاسم بالكامل" autocomplete="off">
+    <br>
+    <button class="btn" id="startBtn">ابدأ الامتحان</button>
+  </div>
+
+  <!-- Exam -->
+  <div id="examArea" class="hidden">
+    <div class="progress-wrap">
+      <div id="timeLeft" style="text-align:center;font-weight:700;color:var(--coral);font-size:15px;margin-bottom:6px">⏱ الوقت المتبقي: --:--</div>
+      <div class="progress"><div class="fill" id="fill"></div></div>
+      <div class="progress-txt" id="ptxt">٠ من ٣٠ سؤال</div>
+    </div>
+    <div id="questions"></div>
+
+    <div class="submit-area">
+      <div class="warn" id="warn">⚠️ لسه فيه أسئلة مجاوبتش عليها. راجع كويس قبل التسليم.</div>
+      <button class="btn" id="submitBtn">سلّم الامتحان</button>
+    </div>
+  </div>
+
+  <!-- Done -->
+  <div class="done" id="done">
+    <div class="check">✓</div>
+    <h2>تم تسليم امتحانك بنجاح!</h2>
+    <p>شكراً ليك يا <span class="name-out" id="doneName"></span> على مجهودك.<br>النتيجة اتبعتت لمدرسك، وهيتواصل معاك قريب. بالتوفيق 🌟</p>
+  </div>
+
+  <div class="footer">© أكاديمية البروف — م. محمد مصطفى</div>
+</div>
+
+<script>
+/* ============ CONFIG ============ */
+// فورم التسليم الجديد
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/xgawkdgj";
+
+// وقت فتح وقفل الامتحان (توقيت القاهرة)
+// الصيغة: "YYYY-MM-DDTHH:MM:SS+02:00"
+// الامتحان يفتح فوراً، ويقفل بعد ساعة من فتح الطالب للصفحة
+const DURATION_MIN = 60; // مدة الامتحان بالدقايق
+const OPEN_AT  = new Date(); // يفتح دلوقتي فوراً
+const CLOSE_AT = new Date(Date.now() + DURATION_MIN*60*1000); // بعد ساعة
+/* ================================ */
+
+const EXAM = [
+  {s:"الفصل الأول: مقدمة الحاسب وتكنولوجيا المعلومات"},
+  {q:"العنصر المسؤول عن تنفيذ الإدخال والمعالجة والتخزين والإخراج في منظومة IT هو:",o:["Software البرمجيات","الإجراءات","البيانات Data","Hardware الأجهزة"],a:3},
+  {q:"الفرق الأساسي بين RAM و SSD أن:",o:["الأولى مساحة عمل مؤقتة والثاني تخزين دائم","كلاهما دائم","الأولى أبطأ","كلاهما مؤقت"],a:0},
+  {q:"الترتيب الصحيح لسلّم القيمة من الأدنى للأعلى هو:",o:["قرار - معرفة - معلومات - بيانات","بيانات - معرفة - معلومات - قرار","بيانات - معلومات - معرفة - قرار","معلومات - بيانات - معرفة - قرار"],a:2},
+  {q:"وظيفة \"البرمجيات الخدمية\" هي:",o:["تنفيذ مهام المستخدم الأساسية","إنشاء البرامج","خدمات مساعدة مثل الضغط والنسخ الاحتياطي ومضاد الفيروسات","إدارة المعالج"],a:2},
+  {q:"قاعدة GIGO تعني:",o:["كلما زادت البيانات تحسن القرار","السرعة تضمن الدقة","البيانات الخاطئة تعطي نتائج خاطئة","الحاسب يصحح الأخطاء تلقائيا"],a:2},
+  {q:"وظيفة \"وحدة التحكم CU\" هي:",o:["حفظ الملفات","عرض النص","تنفيذ الحسابات","تنظيم جلب التعليمات وفكها وتوجيه المكونات"],a:3},
+  {q:"سرعة المعالج بالجيجاهرتز:",o:["تحدد سعة التخزين","هي الحكم الوحيد على الأداء","لا علاقة لها بالأداء","ليست الحكم الوحيد تتأثر بالأنوية والمعمارية والـ Cache والتبريد"],a:3},
+  
+  {s:"الفصل الثاني: نظم التشغيل وإدارة الملفات"},
+  {q:"المسار Path هو:",o:["نوع الملف","العنوان الكامل لمكان الملف","حجم الملف","اسم المستخدم"],a:1},
+  {q:"وظيفة إدارة الذاكرة في نظام التشغيل هي:",o:["تعريف الطابعة","تنظيم الملفات","جدولة المعالج","منع تداخل البرامج في ذاكرة بعضها"],a:3},
+  {q:"وظيفة \"المزامنة Sync\" هي:",o:["حذف المكرر","الحفظ","ضغط الملفات","جعل النسخ متطابقة عبر الأجهزة"],a:3},
+  {q:"استخدام الحساب الإداري عند الحاجة فقط لأن:",o:["أجمل في الشكل","إلزامي دائما","أسرع في العمل","أي خطأ أو برنامج ضار يعمل بصلاحياته قد يغير النظام كله"],a:3},
+  {q:"قاعدة 3-2-1 للنسخ الاحتياطي تعني:",o:["نسخة واحدة فقط","3 كلمات مرور","3 نسخ على نوعين من الوسائط مع نسخة خارج الموقع","3 أجهزة و2 مستخدمين"],a:2},
+  {q:"وظيفة \"الامتداد Extension\" هي:",o:["حجم الملف","مكان الملف","تحديد نوع الملف ومساعدة النظام على اختيار التطبيق","تاريخ التعديل"],a:2},
+  {q:"وظيفة \"ضغط ZIP\" هي:",o:["نسخة احتياطية كاملة","إصلاح التلف","تشفير إجباري","تجميع ملفات وتقليل الحجم أحيانا"],a:3},
+  {q:"عملية Move على ملف:",o:["تبقي الأصل والنسخة","تنشئ نسختين","تغير موقع العنصر","تضغط الملف"],a:2},
+
+  {s:"الفصل الثالث: الإنترنت والتجارة الإلكترونية والأمن السيبراني"},
+  {q:"وظيفة مبدأ السرية Confidentiality هي:",o:["حذف البيانات","عدم اطلاع غير المصرح لهم على البيانات","بقاء البيانات صحيحة","إتاحة الخدمة"],a:1},
+  {q:"وظيفة حقل BCC في البريد هي:",o:["الموضوع","إجبار الرد","إخفاء قائمة المستلمين عن بعضهم","المرفق"],a:2},
+  {q:"أي مما يلي يصف \"برمجية الفدية Ransomware\" وصفا صحيحًا؟",o:["تحديث النظام","تسريع الجهاز","نسخ احتياطي","تشفير الملفات وطلب فدية لفكها"],a:3},
+  {q:"أي مما يلي يصف \"معامل البحث filetype:\" وصفًا صحيحًا؟",o:["استبعاد كلمة","تحديد الموقع","حصر النتائج في نوع ملف معين","عبارة دقيقة"],a:2},
+  {q:"الهندسة الاجتماعية Social Engineering تعتمد على:",o:["مهارة تقنية معقدة فقط","تشفير قوي","أجهزة متطورة","استغلال الثقة والخوف والسلطة"],a:3},
+  {q:"وظيفة \"نظام أسماء النطاقات DNS\" هي:",o:["حظر المواقع","عرض الصفحة","ترجمة اسم الموقع إلى عنوان شبكي","تشفير الاتصال"],a:2},
+  {q:"أي مما يلي يصف \"بروتوكول HTTPS\" وصفا صحيحًا؟",o:["ربط دول ومدن","إثبات صدق المتجر","فهرسة المحتوى","تشفير الاتصال والتحقق من شهادة الموقع"],a:3},
+  {q:"أي مما يلي يصف \"التصيد Phishing\" وصفا صحيحًا؟",o:["تحديث النظام","ضغط الملفات","نسخ احتياطي","انتحال جهة موثوقة لسرقة البيانات"],a:3},
+
+  {s:"الفصل الرابع: معالج النصوص Word"},
+  {q:"لماذا نستخدم الأنماط Styles بدل التنسيق اليدوي؟",o:["لزيادة حجم الملف","لإخفاء الأخطاء","تفصل المحتوى عن الشكل وتتيح الاتساق والفهرس والتنقل","لمنع الحفظ"],a:2},
+  {q:"لإنشاء فهرس تلقائي في Word يجب أولا:",o:["تطبيق أنماط العناوين Heading","تغيير الخط","حذف الأقسام","كتابة الفهرس يدويا"],a:0},
+  {q:"أي مما يلي يصف \"فاصل الصفحات Page Break\" وصفا صحيحًا؟",o:["تكرار المسافات","تكبير الخط","بدء صفحة جديدة بشكل صحيح","كتابة يدوية"],a:2},
+  {q:"دمج المراسلات Mail Merge يستخدم لـ:",o:["إغلاق Word","حذف البيانات","إنشاء مستندات متعددة من قالب ومصدر بيانات","تحويل الملف لصورة"],a:2},
+  {q:"أي مما يلي يصف \"تتبع التغييرات Track Changes\" وصفا صحيحًا؟",o:["حذف النص نهائيا","الطباعة","تغيير اللون","إظهار الإضافات والحذف في مراجعة تعاونية"],a:3},
+  {q:"التصدير إلى PDF من Word يفيد في:",o:["زيادة الحجم دائما","الحفاظ على الشكل عند المشاركة والطباعة","حذف المحتوى","إتاحة التعديل الجماعي"],a:1},
+  {q:"أي مصطلح يؤدي الوظيفة التالية: \"وصف الصورة لدعم قابلية الوصول\"؟",o:["فاصل الصفحات Page Break","رأس وتذييل الصفحة","النص البديل Alt Text","WordArt"],a:2}
+];
+
+const LETTERS = ["أ","ب","ج","د"];
+const answers = {};
+let totalQ = 0;
+
+const qContainer = document.getElementById("questions");
+let qIndex = 0;
+EXAM.forEach((item)=>{
+  if(item.s){
+    const sec = document.createElement("div");
+    sec.className = "section";
+    sec.innerHTML = `<span class="dot"></span>${item.s}`;
+    qContainer.appendChild(sec);
+  } else {
+    totalQ++;
+    const qi = totalQ;
+    const card = document.createElement("div");
+    card.className = "q";
+    card.id = "q"+qi;
+    let optsHtml = "";
+    item.o.forEach((opt,i)=>{
+      optsHtml += `<div class="opt" data-q="${qi}" data-i="${i}">
+        <div class="bubble">${LETTERS[i]}</div>
+        <div class="label">${opt}</div>
+      </div>`;
+    });
+    card.innerHTML = `<div class="qtxt"><span class="qnum">${qi}</span><span>${item.q}</span></div>
+      <div class="opts">${optsHtml}</div>`;
+    qContainer.appendChild(card);
+  }
+});
+
+// bubble selection
+document.querySelectorAll(".opt").forEach(el=>{
+  el.addEventListener("click",()=>{
+    const q = el.dataset.q, i = parseInt(el.dataset.i);
+    document.querySelectorAll(`.opt[data-q="${q}"]`).forEach(o=>o.classList.remove("sel"));
+    el.classList.add("sel");
+    answers[q] = i;
+    document.getElementById("q"+q).classList.add("answered");
+    updateProgress();
+  });
+});
+
+function toAr(n){return String(n).replace(/[0-9]/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);}
+function updateProgress(){
+  const done = Object.keys(answers).length;
+  const pct = (done/totalQ)*100;
+  document.getElementById("fill").style.width = pct+"%";
+  document.getElementById("ptxt").textContent = `${toAr(done)} من ${toAr(totalQ)} سؤال`;
+}
+
+// start
+document.getElementById("startBtn").addEventListener("click",()=>{
+  const name = document.getElementById("studentName").value.trim();
+  if(name.length < 3){ alert("من فضلك اكتب اسمك بالكامل"); return; }
+  window._student = name;
+  document.getElementById("gate").classList.add("hidden");
+  document.getElementById("examArea").classList.remove("hidden");
+  updateProgress();
+  window.scrollTo(0,0);
+});
+document.getElementById("studentName").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("startBtn").click();});
+
+/* ===== منطق توقيت الامتحان ===== */
+function pad(n){return String(n).padStart(2,"0");}
+function fmt(ms){
+  let s=Math.max(0,Math.floor(ms/1000));
+  const h=Math.floor(s/3600); s%=3600;
+  const m=Math.floor(s/60); s%=60;
+  return `${pad(h)}:${pad(m)}:${pad(s)}`;
+}
+let closeTimer=null;
+function checkWindow(){
+  const now=new Date();
+  const gate=document.getElementById("gate");
+  const notOpen=document.getElementById("notOpen");
+  const closed=document.getElementById("closed");
+  const examArea=document.getElementById("examArea");
+  const done=document.getElementById("done");
+  const started = !examArea.classList.contains("hidden");
+  const finished = done.style.display==="block";
+
+  if(now < OPEN_AT){
+    // لسه مفتحش
+    gate.classList.add("hidden"); examArea.classList.add("hidden"); closed.style.display="none";
+    notOpen.style.display="block";
+    document.getElementById("countdown").textContent = fmt(OPEN_AT-now);
+  } else if(now >= CLOSE_AT){
+    // قفل
+    notOpen.style.display="none";
+    if(started && !finished){ document.getElementById("submitBtn").click(); return; }
+    if(!finished){
+      gate.classList.add("hidden"); examArea.classList.add("hidden");
+      closed.style.display="block";
+    }
+  } else {
+    // مفتوح
+    notOpen.style.display="none"; closed.style.display="none";
+    if(!started && !finished) gate.classList.remove("hidden");
+    if(started && !finished){
+      document.getElementById("timeLeft").textContent = "⏱ الوقت المتبقي: "+fmt(CLOSE_AT-now).slice(3);
+    }
+  }
+}
+checkWindow();
+setInterval(checkWindow,1000);
+/* ================================ */
+
+// submit
+document.getElementById("submitBtn").addEventListener("click",async ()=>{
+  const done = Object.keys(answers).length;
+  if(done < totalQ){
+    document.getElementById("warn").style.display="block";
+    document.getElementById("warn").scrollIntoView({behavior:"smooth",block:"center"});
+    // still allow, but confirm
+    if(!confirm(`لسه فيه ${totalQ-done} سؤال مجاوبتش عليهم. متأكد إنك عايز تسلّم؟`)) return;
+  }
+
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.innerHTML = 'جاري التسليم <span class="spin"></span>';
+
+  // grade
+  let score = 0;
+  let qNum = 0;
+  const detail = [];
+  EXAM.forEach(item=>{
+    if(item.q){
+      qNum++;
+      const chosen = answers[qNum];
+      const correct = item.a;
+      const isRight = chosen === correct;
+      if(isRight) score++;
+      detail.push(
+        `س${qNum}: ${item.q}\n`+
+        `   إجابة الطالب: ${chosen!=null?LETTERS[chosen]+") "+item.o[chosen]:"— لم يُجب"}\n`+
+        `   الصحيحة: ${LETTERS[correct]}) ${item.o[correct]}\n`+
+        `   ${isRight?"✅ صح":"❌ خطأ"}`
+      );
+    }
+  });
+
+  const payload = {
+    "اسم الطالب": window._student,
+    "الدرجة": `${score} / ${totalQ}`,
+    "النسبة المئوية": Math.round((score/totalQ)*100)+"%",
+    "وقت التسليم": new Date().toLocaleString("ar-EG"),
+    "تفاصيل الإجابات": detail.join("\n\n"),
+    "_subject": `نتيجة امتحان تكنولوجيا المعلومات - ${window._student} - ${score}/${totalQ}`
+  };
+
+  try{
+    const res = await fetch(FORMSPREE_ENDPOINT,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(payload)
+    });
+    if(!res.ok) throw new Error("send failed");
+  }catch(err){
+    // fallback: don't block the student, but log
+    console.error(err);
+  }
+
+  document.getElementById("examArea").classList.add("hidden");
+  document.querySelector(".progress-wrap")?.remove();
+  document.getElementById("doneName").textContent = window._student;
+  document.getElementById("done").style.display = "block";
+  window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>
